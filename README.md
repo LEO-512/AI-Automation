@@ -8,7 +8,7 @@ Automation projects built with n8n, running in Docker.
 Every morning, fetches a quote and the weather from public APIs,
 cleans the data, and emails a summary.
 **Skills:** Schedule trigger, HTTP requests, data cleaning, SMTP email.
-![Daily Briefing](screenshots/daily-briefing.png)
+![Daily Briefing](screenshots/Daily-briefing.png)
 
 ### 2. Support Desk Router
 Receives messages through a webhook, routes them by type with a Switch,
