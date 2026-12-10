@@ -77,8 +77,8 @@
     },
     {
       "parameters": {
-        "fromEmail": "maliclaraibzee@gmail.com",
-        "toEmail": "maliclaraibzee@gmail.com",
+        "fromEmail": "example@gmail.com",
+        "toEmail": "example@gmail.com",
         "subject": "Your daily Quote",
         "emailFormat": "text",
         "text": "=\"{{ $json.quote }}\" - {{ $json.author }}",
