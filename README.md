@@ -1,6 +1,30 @@
-# AI Automations Workflows
-A Daily Briefing is a real AI automation workflow that fetches data from a URL, cleans it with edit fields, and delivers it to your inbox through 'Send Email'.
-I have been using n8n and Docker for this workflow.
+# AI Automation Workflows
 
-System-Emails
-Built a system that receives data from outside, decides where it belongs, and notifies the right person.
+Automation projects built with n8n, running in Docker.
+
+## Workflows
+
+### 1. Daily Briefing
+Every morning, fetches a quote and the weather from public APIs,
+cleans the data, and emails a summary.
+**Skills:** Schedule trigger, HTTP requests, data cleaning, SMTP email.
+![Daily Briefing](screenshots/daily-briefing.png)
+
+### 2. Support Desk Router
+Receives messages through a webhook, routes them by type with a Switch,
+flags urgent support requests with an IF node, and emails the right alert.
+**Skills:** Webhooks, Switch/IF logic, expressions, production mode.
+![Support Desk Router](screenshots/support-desk-router.png)
+
+## Tech stack
+n8n (self-hosted), Docker, REST APIs, JSON, SMTP
+
+## How to run
+1. Install Docker Desktop.
+2. Start n8n:
+   docker run -d --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+3. Open http://localhost:5678, then Import from file and choose a JSON from `workflows/`.
+4. Add your own SMTP credentials (Gmail app password).
+
+## What I learned
+Short notes on APIs, webhooks, and debugging with the Executions tab.
