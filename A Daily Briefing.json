@@ -1,0 +1,172 @@
+{
+  "name": "A Daily Briefing",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c9ff0444-c140-47e0-96fe-9f16d1d23873",
+              "name": "author",
+              "value": "={{ $json.author }}",
+              "type": "string"
+            },
+            {
+              "id": "a2d31b70-8565-4530-92a5-87a3811fa629",
+              "name": "quote",
+              "value": "={{ $json.quote }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -32,
+        64
+      ],
+      "id": "95904b3f-5591-4799-82ab-840da06f98dd",
+      "name": "Edit Fields",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -560,
+        64
+      ],
+      "id": "ecb4513f-b15e-4dfa-9be1-de9262ae571c",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "fromEmail": "maliclaraibzee@gmail.com",
+        "toEmail": "maliclaraibzee@gmail.com",
+        "subject": "Whether and Your daily Quote",
+        "emailFormat": "text",
+        "text": "=Good morning! It's {{ $json.current.temperature_2m }}°C today.\n\n\"{{ $('Edit Fields').item.json.quote }}\" - {{ $('Edit Fields').item.json.author }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        128
+      ],
+      "id": "90b33459-083e-4736-9e72-ac1314eb8dbf",
+      "name": "Send an Email",
+      "webhookId": "adccbc5b-52a7-40ea-81eb-ac677b002d6d",
+      "credentials": {
+        "smtp": {
+          "id": "G7vcEaSdvVrYp8tn",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://dummyjson.com/quotes/random",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -304,
+        64
+      ],
+      "id": "be72b8ec-2605-4c1b-9560-af8b4d1729e6",
+      "name": "Quote"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=33.6&longitude=-73.0&current=temperature_2m,wind_speed_10m",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        176,
+        64
+      ],
+      "id": "c41744b9-00d6-46ac-b4bc-fb797f9088d6",
+      "name": "Weather"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        []
+      ]
+    },
+    "Weather": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bf1b1bb3-c953-43b4-8173-e7e5946ea175",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b963676e852cbc55ce3ef75c83ac5d579513b447e83d762c937abc975a8ef4e4"
+  },
+  "nodeGroups": [],
+  "id": "NKMeD1h98SeQXlco",
+  "tags": []
+}
