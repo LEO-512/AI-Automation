@@ -1,14 +1,3 @@
-AI-Automation/
-├── README.md
-├── workflows/
-│   ├── daily-briefing.json
-│   └── support-desk-router.json
-└── screenshots/
-    ├── daily-briefing.png
-    └── support-desk-router.png
-
-
-
 # AI Automation Workflows
 
 Automation projects built with n8n, running in Docker.
@@ -38,4 +27,6 @@ n8n (self-hosted), Docker, REST APIs, JSON, SMTP
 4. Add your own SMTP credentials (Gmail app password).
 
 ## What I learned
-Short notes on APIs, webhooks, and debugging with the Executions tab.
+APIs, webhooks, and the Executions tab work together to connect apps, automate workflows, and troubleshoot data flow. Understood the concepts of GET,POST. How data is send and received.
+API call (what you did): you call out and ask for data.
+Webhook: someone calls you and hands you data.
