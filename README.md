@@ -1,3 +1,14 @@
+AI-Automation/
+├── README.md
+├── workflows/
+│   ├── daily-briefing.json
+│   └── support-desk-router.json
+└── screenshots/
+    ├── daily-briefing.png
+    └── support-desk-router.png
+
+
+
 # AI Automation Workflows
 
 Automation projects built with n8n, running in Docker.
