@@ -1,0 +1,294 @@
+{
+  "name": "System-Emails",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "contact",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -528,
+        -208
+      ],
+      "id": "9490096c-aefa-49c4-a63d-abe44f1d2b5c",
+      "name": "Webhook",
+      "webhookId": "76d76a0f-fa9b-4952-8e8b-ab812f6d971c"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.type }}",
+                    "rightValue": "sales",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a5589332-280d-46f3-8520-a6943b84bc72"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sales"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "d319d473-b7a3-4bec-91a7-08d2313ca9cc",
+                    "leftValue": "={{ $json.body.type }}",
+                    "rightValue": "support",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "support"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -304,
+        -208
+      ],
+      "id": "6bbb4bc2-e1db-4e5e-842c-9b462bbdfac6",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a31bf7a3-f569-4ace-8f10-a4e4d3b76a04",
+              "leftValue": "={{ $json.body.message }}",
+              "rightValue": "urgent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        80,
+        -224
+      ],
+      "id": "31756ea7-8b98-463c-800c-5bea2be1de75",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "fromEmail": "maliclaraibzee@gmail.com",
+        "toEmail": "maliclaraibzee@gmail.com",
+        "subject": "Sales",
+        "emailFormat": "text",
+        "text": "=New sales lead from {{ $json.body.name }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        368,
+        -480
+      ],
+      "id": "f766db5f-15fd-47ff-92ad-f11b0189d92a",
+      "name": "Sales Email",
+      "webhookId": "2a9ae8c1-bb0f-4c0b-b082-ea697125214c",
+      "credentials": {
+        "smtp": {
+          "id": "G7vcEaSdvVrYp8tn",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "maliclaraibzee@gmail.com",
+        "toEmail": "maliclaraibzee@gmail.com",
+        "subject": "Urgent",
+        "emailFormat": "text",
+        "text": "=🚨 URGENT from {{ $json.body.name }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        368,
+        -304
+      ],
+      "id": "74d72764-deb6-4f97-add4-eb3f6b9ed6b8",
+      "name": "Urgent Email",
+      "webhookId": "f8d45c63-b30d-4927-9664-576019584d14",
+      "credentials": {
+        "smtp": {
+          "id": "G7vcEaSdvVrYp8tn",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "maliclaraibzee@gmail.com",
+        "toEmail": "maliclaraibzee@gmail.com",
+        "subject": "Support normal",
+        "emailFormat": "text",
+        "text": "=Support request from {{ $json.body.name }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        384,
+        -112
+      ],
+      "id": "ba83bfcf-b218-479c-9ac0-5555a1e5d08a",
+      "name": "Support Email",
+      "webhookId": "45ff43e6-7ea4-41fd-9008-a9fa3cc6496f",
+      "credentials": {
+        "smtp": {
+          "id": "G7vcEaSdvVrYp8tn",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "maliclaraibzee@gmail.com",
+        "toEmail": "maliclaraibzee@gmail.com",
+        "subject": "Fallback",
+        "emailFormat": "text",
+        "text": "=General message from {{ $json.body.name }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        80
+      ],
+      "id": "85eddd2d-5f38-438a-8a1d-e6b38993a081",
+      "name": "Fallback Email",
+      "webhookId": "1b44e186-da00-40bd-ad90-41edc915c160",
+      "credentials": {
+        "smtp": {
+          "id": "G7vcEaSdvVrYp8tn",
+          "name": "SMTP account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Sales Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallback Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Urgent Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Support Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "16771b1f-812f-48d9-afa8-cb96aa40534c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b963676e852cbc55ce3ef75c83ac5d579513b447e83d762c937abc975a8ef4e4"
+  },
+  "nodeGroups": [],
+  "id": "VFlQpGKVR3p9z9cr",
+  "tags": []
+}
