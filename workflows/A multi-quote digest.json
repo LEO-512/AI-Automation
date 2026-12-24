@@ -1,0 +1,226 @@
+{
+  "name": "A multi-quote digest",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        -192
+      ],
+      "id": "c0520109-5fa0-4331-b17e-37ea8d468bef",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "=https://dummyjson.com/quotes?limit=5&skip={{ Math.floor(Math.random() * 1000) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -128,
+        -192
+      ],
+      "id": "83e15df9-be95-43eb-b055-38887bd178ce",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "quotes",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        -192
+      ],
+      "id": "afb02330-f741-4130-b569-33f07aced3b4",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7c66ac96-1211-4846-bcbc-f59e76d6cf52",
+              "name": "line ",
+              "value": "=\"{{ $json.quote }}\" - {{ $json.author }} ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        336,
+        -192
+      ],
+      "id": "9c6875e5-7591-4e19-b224-242334f86931",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9144dedf-42ff-4483-8f06-72b014feb32a",
+              "leftValue": "={{ $json[\"line \"] }}",
+              "rightValue": "120",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        560,
+        -192
+      ],
+      "id": "d678b97a-ace3-4efb-87b7-8a88f242fde1",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "fromEmail": "maliclaraibzee@gmail.com",
+        "toEmail": "maliclaraibzee@gmail.com",
+        "subject": "Quote",
+        "html": "={{ $json[\"line \"][1] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1024,
+        -192
+      ],
+      "id": "79cfe770-13a7-43d1-8cb6-d9656af7a8f8",
+      "name": "Send an Email",
+      "webhookId": "402d8e75-efd0-4278-835b-5640da594b41",
+      "credentials": {
+        "smtp": {
+          "id": "G7vcEaSdvVrYp8tn",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "line "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        784,
+        -192
+      ],
+      "id": "732a8516-55a3-420a-9954-13dad50b11df",
+      "name": "Aggregate1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "eb832e1a-9656-47f6-9608-4cb1a4e8f168",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b963676e852cbc55ce3ef75c83ac5d579513b447e83d762c937abc975a8ef4e4"
+  },
+  "nodeGroups": [],
+  "id": "IuqHZHOgPDuwOE4O",
+  "tags": []
+}
