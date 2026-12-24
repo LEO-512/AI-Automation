@@ -17,9 +17,10 @@ flags urgent support requests with an IF node, and emails the right alert.
 ![Support Desk Router](screenshots/support-desk-router.png)
 
 ### 3. A multi-quote digest
+This n8n workflow manually fetches five random quotes from DummyJSON, splits them into individual items, formats each as "quote" - author, and runs a string check (!= "120") in the filter step. It then aggregates the kept items into one payload and sends an email via SMTP. Note that the email body uses $json["line "][1], so it only sends the second quote rather than a full multi-quote digest.
+**Skill:** Split Out, filter, Aggregate.    
+![A multi-quote digest](screenshots/A-multi-quote-digest.png)
 
-**Skill** 
-![A multi-quote digest](screenshots/A multi-quote digest.png)
 
 
 ## Tech stack
