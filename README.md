@@ -16,6 +16,12 @@ flags urgent support requests with an IF node, and emails the right alert.
 **Skills:** Webhooks, Switch/IF logic, expressions, production mode.
 ![Support Desk Router](screenshots/support-desk-router.png)
 
+### 3. A multi-quote digest
+
+**Skill** 
+![A multi-quote digest](screenshots/A multi-quote digest.png)
+
+
 ## Tech stack
 n8n (self-hosted), Docker, REST APIs, JSON, SMTP
 
